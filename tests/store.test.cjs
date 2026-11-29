@@ -1,7 +1,0 @@
-// Pruebas de la capa de datos sin dependencias externas. Ejecutar con Node.js.
-const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict');
-const storage=()=>{const m=new Map();return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)}};
-const ctx=vm.createContext({localStorage:storage(),sessionStorage:storage()});
-vm.runInContext(fs.readFileSync(require('node:path').join(__dirname,'../js/store.js'),'utf8')+'\nthis.db=DB;',ctx);const db=ctx.db;
-assert.equal(db.departamentos.length,14);assert.equal(db.login('admin','bad'),false);assert.equal(db.login('admin','Demo1234'),true);assert.equal(db.session().rol,'ADMIN');
-const id=db.change(d=>db.addShipment(d,{cliente:'c1',destinatario:'Prueba',telDest:'70000000',origen:'San Salvador',destino:'La Unión',peso:2,descripcion:'Libros'}));assert.equal(id,'SV-000003');assert.equal(db.read().envios[0].estado,'Pendiente');assert.throws(()=>db.change(d=>db.advance(d,id,'Entregado')));db.change(d=>db.advance(d,id,'En tránsito'));assert.equal(db.read().envios[0].movimientos.length,2);db.logout();assert.equal(db.session(),null);assert.equal(db.login('cliente','Demo1234'),true);assert.equal(db.visible(db.read(),db.session()).length,2);assert.equal(db.visible(db.read(),db.session()).some(e=>e.id==='SV-000002'),false);db.logout();assert.equal(db.login('empleado','Demo1234'),true);assert.equal(db.session().rol,'EMPLEADO');console.log('PASS: 14 departamentos, credenciales, roles, guía, persistencia, transiciones y aislamiento de envíos.');

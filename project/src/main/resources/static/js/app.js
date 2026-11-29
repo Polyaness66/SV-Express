@@ -4,7 +4,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const names={dashboard:'Panel principal',clientes:'Clientes',envios:'Envíos',seguimiento:'Seguimiento',estados:'Estados',historial:'Historial',empleados:'Empleados',usuarios:'Usuarios',perfil:'Mi perfil'};
 const icons={dashboard:'▦',clientes:'♙',envios:'▣',seguimiento:'⌕',estados:'↻',historial:'☷',empleados:'♙',usuarios:'⚙',perfil:'◎'};
 const routes={ADMIN:Object.keys(names),EMPLEADO:['dashboard','clientes','envios','seguimiento','estados','historial','perfil'],CLIENTE:['envios','seguimiento','historial','perfil']};
-const root= ['login','dashboard'].includes(view)?'':'../';
+const root='/';
 const url=v=>root+(v==='dashboard'||v==='login'?v+'.html':'pages/'+v+'.html');
 const home=u=>url(u.rol==='CLIENTE'?'envios':'dashboard');
 const brand='<div class="brand"><span class="logo" aria-hidden="true">▣</span> SV EXPRESS</div>';
