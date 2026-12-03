@@ -26,9 +26,9 @@ public class ApiConnect {
     }
     
     @PostMapping("/user/session")
-    public String user(@Valid @RequestBody LoginUser request){
+    public ResponseEntity<Usuarios> user(@Valid @RequestBody LoginUser request){
         Usuarios dat = userService.bs_tablas_data_user(request.getEmail());
         //System.out.println(dat.getCorreo();
-        return dat.toString();
+        return ResponseEntity.ok(dat);
     }
 }
