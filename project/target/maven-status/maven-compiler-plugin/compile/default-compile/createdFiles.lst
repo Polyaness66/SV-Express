@@ -1,1 +1,5 @@
+com/sv_req/LoginUser.class
 com/sv_express/project/ProjectApplication.class
+com/sv_req/User.class
+com/sv_user/Roles.class
+com/sv_user/Usuarios.class
