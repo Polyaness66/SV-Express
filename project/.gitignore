@@ -34,3 +34,4 @@ build/
 
 # Dependency list files
 *.lst
+*.properties
