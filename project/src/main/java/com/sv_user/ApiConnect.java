@@ -5,30 +5,30 @@
 package com.sv_user;
 
 import com.sv_req.LoginUser;
+import com.sv_service.ServiceUser;
 import jakarta.validation.Valid;
+import java.util.Optional;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import com.sv_req.User;
-
 
 
 @RestController
 @RequestMapping("/api")
 public class ApiConnect {
     
-    private final User userService;
+    private final ServiceUser user;
 
-    public ApiConnect(User userService) {
-        this.userService = userService;
+    public ApiConnect(ServiceUser user) {
+        this.user = user;
     }
     
     @PostMapping("/user/session")
-    public String user(@Valid @RequestBody LoginUser request){
-        Usuarios dat = userService.bs_tablas_data_user(request.getEmail());
-        //System.out.println(dat.getCorreo();
-        return dat.toString();
+    public ResponseEntity<Usuarios> user(@Valid @RequestBody LoginUser request){
+        Optional<Usuarios> usr = user.emailCheck(request.getEmail());
+        
+        return usr.map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
     }
 }
