@@ -42,6 +42,10 @@ public class Usuarios implements Serializable {
     private String telefono;
     @Column(name="password")
     private String pass;
+
+    public String getPass() {
+        return pass;
+    }
     
     @Enumerated(EnumType.STRING)
     private Roles rol;
