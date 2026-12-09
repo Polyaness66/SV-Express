@@ -1,9 +1,10 @@
 com/repo/UserRepo.class
+com/sv_service/ServiceUser.class
+com/sv_user/Roles.class
+com/sv_web/PagAuth.class
 com/sv_req/LoginUser.class
 com/sv_express/project/ProjectApplication.class
 com/sv_user/ApiConnect.class
-com/sv_service/ServiceUser.class
-com/sv_user/Roles.class
+com/login/UserMod.class
 com/sv_web/ReqPagController.class
 com/sv_user/Usuarios.class
-com/sv_web/PagAuth.class

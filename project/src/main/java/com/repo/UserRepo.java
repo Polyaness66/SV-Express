@@ -13,7 +13,7 @@ import org.springframework.stereotype.Repository;
 
 /**
  *curl -X POST http://127.0.0.1:9095/api/user/session \ -H "Content-Type:
- * application/json" \ -d '{"email":"jp3@gmail.com","password": "123456789"}'
+ * application/json" \ -d '{"email":"","password": "123456789"}'
  * {'si':'ok'}%
  * @author eduardx_2
  */
